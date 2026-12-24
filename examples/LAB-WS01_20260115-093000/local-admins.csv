@@ -1,0 +1,5 @@
+﻿"ComputerName","Name","ObjectClass","SID","Enabled","Source","Status","Reason"
+"LAB-WS01","LAB-WS01\Administrator","User","S-1-5-21-1000000001-1000000002-1000000003-500","False","Get-LocalGroupMember","OK","Built-in local Administrator"
+"LAB-WS01","LAB-WS01\LocalUserA","User","S-1-5-21-1000000001-1000000002-1000000003-1001","True","Get-LocalGroupMember","Flagged","Not a default member and not listed in ExpectedAccount"
+"LAB-WS01","CONTOSO-LAB\Domain Admins","Group","S-1-5-21-2000000001-2000000002-2000000003-512","","Get-LocalGroupMember","OK","Domain Admins"
+"LAB-WS01","CONTOSO-LAB\Workstation Admins","Group","S-1-5-21-2000000001-2000000002-2000000003-1120","","Get-LocalGroupMember","Flagged","Not a default member and not listed in ExpectedAccount"

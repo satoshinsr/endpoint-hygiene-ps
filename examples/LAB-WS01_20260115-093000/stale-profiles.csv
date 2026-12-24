@@ -1,0 +1,5 @@
+﻿"ComputerName","AccountName","SID","LocalPath","Loaded","LastUseUtc","DaysInactive","LastUseSource","Status","Reason"
+"LAB-WS01","(unresolved)","S-1-5-21-2000000001-2000000002-2000000003-1201","D:\Profiles\LabUserC","False","2025-12-16T09:30:00Z","30","Win32_UserProfile","OK","Used within the last 90 days"
+"LAB-WS01","(unresolved)","S-1-5-21-2000000001-2000000002-2000000003-1202","D:\Profiles\LabUserD","False","",,"","Review","No last-use time recorded"
+"LAB-WS01","LAB-WS01\LocalUserA","S-1-5-21-1000000001-1000000002-1000000003-1001","D:\Profiles\LocalUserA","True","2026-01-15T09:30:00Z","0","Win32_UserProfile","OK","Loaded now"
+"LAB-WS01","LAB-WS01\LocalUserB","S-1-5-21-1000000001-1000000002-1000000003-1002","D:\Profiles\LocalUserB","False","2025-06-29T09:30:00Z","200","ProfileList","Flagged","Not used for 200 days (threshold 90)"

@@ -1,0 +1,10 @@
+# Real reports name accounts and software on a machine. Only the synthetic ones in examples/ belong in git.
+*.csv
+*.json
+summary.md
+reports/
+!examples/**
+
+testResults.xml
+.vscode/
+.env

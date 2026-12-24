@@ -1,0 +1,228 @@
+{
+  "ComputerName": "LAB-WS01",
+  "CollectedUtc": "2026-01-15T09:30:00Z",
+  "PowerShellVersion": "7.5.4",
+  "InactiveDays": 90,
+  "Checks": {
+    "local-admins": {
+      "Script": "Get-LocalAdminAudit.ps1",
+      "Error": null,
+      "Total": 4,
+      "Flagged": 2,
+      "Review": 0,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "Name": "LAB-WS01\\Administrator",
+          "ObjectClass": "User",
+          "SID": "S-1-5-21-1000000001-1000000002-1000000003-500",
+          "Enabled": "False",
+          "Source": "Get-LocalGroupMember",
+          "Status": "OK",
+          "Reason": "Built-in local Administrator"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Name": "LAB-WS01\\LocalUserA",
+          "ObjectClass": "User",
+          "SID": "S-1-5-21-1000000001-1000000002-1000000003-1001",
+          "Enabled": "True",
+          "Source": "Get-LocalGroupMember",
+          "Status": "Flagged",
+          "Reason": "Not a default member and not listed in ExpectedAccount"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Name": "CONTOSO-LAB\\Domain Admins",
+          "ObjectClass": "Group",
+          "SID": "S-1-5-21-2000000001-2000000002-2000000003-512",
+          "Enabled": "",
+          "Source": "Get-LocalGroupMember",
+          "Status": "OK",
+          "Reason": "Domain Admins"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Name": "CONTOSO-LAB\\Workstation Admins",
+          "ObjectClass": "Group",
+          "SID": "S-1-5-21-2000000001-2000000002-2000000003-1120",
+          "Enabled": "",
+          "Source": "Get-LocalGroupMember",
+          "Status": "Flagged",
+          "Reason": "Not a default member and not listed in ExpectedAccount"
+        }
+      ]
+    },
+    "firewall": {
+      "Script": "Get-FirewallPosture.ps1",
+      "Error": null,
+      "Total": 3,
+      "Flagged": 2,
+      "Review": 0,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "Profile": "Domain",
+          "Enabled": "True",
+          "DefaultInboundAction": "Block",
+          "DefaultOutboundAction": "Allow",
+          "LogBlocked": "False",
+          "Status": "OK",
+          "Reason": "On, inbound blocked by default"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Profile": "Private",
+          "Enabled": "True",
+          "DefaultInboundAction": "Allow",
+          "DefaultOutboundAction": "Allow",
+          "LogBlocked": "False",
+          "Status": "Flagged",
+          "Reason": "Inbound traffic is allowed by default"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "Profile": "Public",
+          "Enabled": "False",
+          "DefaultInboundAction": "Block",
+          "DefaultOutboundAction": "Allow",
+          "LogBlocked": "False",
+          "Status": "Flagged",
+          "Reason": "Profile is off"
+        }
+      ]
+    },
+    "open-ports": {
+      "Script": "Get-OpenPortsSummary.ps1",
+      "Error": null,
+      "Total": 6,
+      "Flagged": 2,
+      "Review": 1,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "LocalAddress": "::",
+          "LocalPort": 445,
+          "Exposure": "AllInterfaces",
+          "ProcessId": 4,
+          "ProcessName": "System",
+          "Service": "SMB",
+          "Status": "Review",
+          "Reason": "Normal on Windows; confirm the firewall limits who can reach it"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "LocalAddress": "192.0.2.10",
+          "LocalPort": 1883,
+          "Exposure": "SpecificAddress",
+          "ProcessId": 2200,
+          "ProcessName": "mosquitto",
+          "Service": "MQTT without TLS",
+          "Status": "Flagged",
+          "Reason": "MQTT without TLS port open beyond loopback"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "LocalAddress": "0.0.0.0",
+          "LocalPort": 3389,
+          "Exposure": "AllInterfaces",
+          "ProcessId": 1100,
+          "ProcessName": "svchost",
+          "Service": "Remote Desktop",
+          "Status": "Flagged",
+          "Reason": "Remote Desktop port open beyond loopback"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "LocalAddress": "::1",
+          "LocalPort": 5432,
+          "Exposure": "Loopback",
+          "ProcessId": 3300,
+          "ProcessName": "postgres",
+          "Service": "PostgreSQL",
+          "Status": "OK",
+          "Reason": "Loopback only"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5432,
+          "Exposure": "Loopback",
+          "ProcessId": 3300,
+          "ProcessName": "postgres",
+          "Service": "PostgreSQL",
+          "Status": "OK",
+          "Reason": "Loopback only"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "LocalAddress": "0.0.0.0",
+          "LocalPort": 8080,
+          "Exposure": "AllInterfaces",
+          "ProcessId": 9999,
+          "ProcessName": "(exited)",
+          "Service": "",
+          "Status": "OK",
+          "Reason": "Not on the high-risk list"
+        }
+      ]
+    },
+    "stale-profiles": {
+      "Script": "Get-StaleProfilesReport.ps1",
+      "Error": null,
+      "Total": 4,
+      "Flagged": 1,
+      "Review": 1,
+      "Rows": [
+        {
+          "ComputerName": "LAB-WS01",
+          "AccountName": "(unresolved)",
+          "SID": "S-1-5-21-2000000001-2000000002-2000000003-1201",
+          "LocalPath": "D:\\Profiles\\LabUserC",
+          "Loaded": false,
+          "LastUseUtc": "2025-12-16T09:30:00Z",
+          "DaysInactive": 30,
+          "LastUseSource": "Win32_UserProfile",
+          "Status": "OK",
+          "Reason": "Used within the last 90 days"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "AccountName": "(unresolved)",
+          "SID": "S-1-5-21-2000000001-2000000002-2000000003-1202",
+          "LocalPath": "D:\\Profiles\\LabUserD",
+          "Loaded": false,
+          "LastUseUtc": "",
+          "DaysInactive": null,
+          "LastUseSource": "",
+          "Status": "Review",
+          "Reason": "No last-use time recorded"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "AccountName": "LAB-WS01\\LocalUserA",
+          "SID": "S-1-5-21-1000000001-1000000002-1000000003-1001",
+          "LocalPath": "D:\\Profiles\\LocalUserA",
+          "Loaded": true,
+          "LastUseUtc": "2026-01-15T09:30:00Z",
+          "DaysInactive": 0,
+          "LastUseSource": "Win32_UserProfile",
+          "Status": "OK",
+          "Reason": "Loaded now"
+        },
+        {
+          "ComputerName": "LAB-WS01",
+          "AccountName": "LAB-WS01\\LocalUserB",
+          "SID": "S-1-5-21-1000000001-1000000002-1000000003-1002",
+          "LocalPath": "D:\\Profiles\\LocalUserB",
+          "Loaded": false,
+          "LastUseUtc": "2025-06-29T09:30:00Z",
+          "DaysInactive": 200,
+          "LastUseSource": "ProfileList",
+          "Status": "Flagged",
+          "Reason": "Not used for 200 days (threshold 90)"
+        }
+      ]
+    }
+  }
+}

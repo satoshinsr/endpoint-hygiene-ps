@@ -1,0 +1,4 @@
+﻿"ComputerName","Profile","Enabled","DefaultInboundAction","DefaultOutboundAction","LogBlocked","Status","Reason"
+"LAB-WS01","Domain","True","Block","Allow","False","OK","On, inbound blocked by default"
+"LAB-WS01","Private","True","Allow","Allow","False","Flagged","Inbound traffic is allowed by default"
+"LAB-WS01","Public","False","Block","Allow","False","Flagged","Profile is off"

@@ -1,0 +1,7 @@
+﻿"ComputerName","LocalAddress","LocalPort","Exposure","ProcessId","ProcessName","Service","Status","Reason"
+"LAB-WS01","::","445","AllInterfaces","4","System","SMB","Review","Normal on Windows; confirm the firewall limits who can reach it"
+"LAB-WS01","192.0.2.10","1883","SpecificAddress","2200","mosquitto","MQTT without TLS","Flagged","MQTT without TLS port open beyond loopback"
+"LAB-WS01","0.0.0.0","3389","AllInterfaces","1100","svchost","Remote Desktop","Flagged","Remote Desktop port open beyond loopback"
+"LAB-WS01","::1","5432","Loopback","3300","postgres","PostgreSQL","OK","Loopback only"
+"LAB-WS01","127.0.0.1","5432","Loopback","3300","postgres","PostgreSQL","OK","Loopback only"
+"LAB-WS01","0.0.0.0","8080","AllInterfaces","9999","(exited)","","OK","Not on the high-risk list"

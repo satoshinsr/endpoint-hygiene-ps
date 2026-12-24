@@ -74,7 +74,7 @@ There are 52 tests. 46 use invented data and run on any OS. The other 6 read the
 
 The scripts have run on real Windows 11 under Windows PowerShell 5.1. On PowerShell 7 they have been tested only on Linux with invented data, not on Windows. Domain-joined, Entra ID joined and Windows Server machines have not been tested.
 
-[How it works](docs/HOW_IT_WORKS.md) covers the data sources and their limits. [The build log](docs/BUILD_LOG.md) records decisions and test runs.
+The [field guide](docs/FIELD_GUIDE.md) walks through the whole repo: design, runtime behaviour, failures and how to extend it. [How it works](docs/HOW_IT_WORKS.md) covers the data sources and their limits. [The build log](docs/BUILD_LOG.md) records decisions and test runs.
 
 ## Licence
 

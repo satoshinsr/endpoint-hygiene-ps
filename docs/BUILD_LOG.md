@@ -2,8 +2,6 @@
 
 ## 2026-12-24: first release
 
-Written with Claude Code, an AI coding assistant.
-
 ### Decisions
 
 - `Flagged` and `Review` are separate. SMB on port 445 is open on most Windows machines, so flagging it every time would teach people to ignore the column.

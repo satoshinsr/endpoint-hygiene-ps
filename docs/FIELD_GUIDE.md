@@ -60,7 +60,7 @@ The other three follow the same path with a different middle.
 
 ### The snapshot
 
-`Export-EndpointSnapshot.ps1` checks that the target folder exists, builds a name from the computer and the time, and asks `ShouldProcess` before anything else. With `-WhatIf`, the checks do not run at all.
+`Export-EndpointSnapshot.ps1` checks that the target folder exists and never creates it for you. It builds a name from `$env:COMPUTERNAME` and the time, such as `NESR_20261224-141839` on a PC called `NESR`, and asks `ShouldProcess` before anything else. With `-WhatIf`, the checks do not run at all.
 
 It then goes through the `$checks` table, running each script with its own CSV path. Results collect in `$results`, and the Markdown builds up in `$overview` and `$details`. At the end it writes `snapshot.json` and `summary.md`, and returns one object with the folder, the totals and `FailedChecks`.
 
@@ -85,9 +85,12 @@ From the `scripts` folder on Windows, in PowerShell 5.1:
 
 ```powershell
 .\Get-LocalAdminAudit.ps1 | Format-Table Name, Status, Reason
-.\Export-EndpointSnapshot.ps1 -OutputPath . -WhatIf
-.\Export-EndpointSnapshot.ps1 -OutputPath .
+New-Item -ItemType Directory -Force .\reports | Out-Null
+.\Export-EndpointSnapshot.ps1 -OutputPath .\reports -WhatIf
+.\Export-EndpointSnapshot.ps1 -OutputPath .\reports
 ```
+
+`.gitignore` covers `reports/`, and also folders starting `NESR_`. A snapshot from a PC with another name has a different prefix, so keep those in `reports/`.
 
 Elevation was not needed on the machine used for testing. If script execution is blocked, see the execution policy section in the [README](../README.md).
 
@@ -95,7 +98,16 @@ Look at the output before sending it anywhere. It contains account names, SIDs a
 
 ## Testing it
 
-With Pester 5 installed, run `Invoke-Pester .\tests` from the repo root. There are three groups in `tests/EndpointHygiene.Tests.ps1`:
+Use Windows PowerShell 5.1 and import Pester by version. Windows comes with Pester 3.4.0, which uses an older syntax, and it stays installed beside the new one:
+
+```powershell
+$PSVersionTable.PSVersion
+Get-Module Pester -ListAvailable | Select-Object Version, ModuleBase
+Import-Module Pester -RequiredVersion 6.3.0
+Invoke-Pester .\tests
+```
+
+Run that from the repo root. If 3.4.0 was already loaded in the window, open a new one. The README has the install command. There are three groups in `tests/EndpointHygiene.Tests.ps1`:
 
 - "Source rules" parses each script. It checks for ASCII text, complete help, and calls only to commands on a fixed read-only list.
 - "Checks against synthetic data" loads `tests/Fixtures.ps1`. Its functions share names with the Windows cmdlets, and PowerShell picks a function over a cmdlet, so the scripts read invented data without knowing it.
@@ -132,7 +144,7 @@ The checks are narrow on purpose:
 
 ### What has been tested, and what has not
 
-The full suite of 52 tests passed on one physical Windows 11 Home PC, in Windows PowerShell 5.1, without elevation. On Linux with PowerShell 7.5.4, the 46 synthetic tests passed.
+The full suite of 52 tests passed on one physical Windows 11 Home PC, in Windows PowerShell 5.1, without elevation, with Pester 6.3.0. On Linux with PowerShell 7.5.4, the 46 synthetic tests passed.
 
 These have not been tried:
 

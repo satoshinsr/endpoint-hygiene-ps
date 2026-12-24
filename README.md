@@ -30,9 +30,17 @@ cd endpoint-hygiene-ps\scripts
 
 Every row has a `Status`. `OK` means the check found nothing to raise, `Flagged` means someone should look at it, and `Review` means the script cannot decide for you. The `Reason` column says why.
 
-The `Get-*` scripts return objects and write nothing unless you pass `-OutputPath`, whose extension chooses `.csv` or `.json`. An existing file is left alone unless you add `-Force`. `Export-EndpointSnapshot.ps1` takes a folder instead.
+The `Get-*` scripts return objects and write nothing unless you pass `-OutputPath`, whose extension chooses `.csv` or `.json`. An existing file is left alone unless you add `-Force`. `Export-EndpointSnapshot.ps1` takes a folder instead. That folder must already exist, or the script stops with `OutputPath must be an existing folder`.
 
-`-WhatIf` works on all five and stops the report file being written. The `Get-*` scripts still read and return their rows. The snapshot script only names the folder it would create.
+Inside it, the snapshot gets its own folder, named `<COMPUTER>_<yyyyMMdd-HHmmss>`. The first part is the name of the PC. On one called `NESR` you get `NESR_20261224-141839`.
+
+`-WhatIf` works on all five and stops the report file being written. The `Get-*` scripts still read and return their rows. The snapshot script only names the folder it would create:
+
+```powershell
+New-Item -ItemType Directory -Force .\reports | Out-Null
+.\Export-EndpointSnapshot.ps1 -OutputPath .\reports -WhatIf
+.\Export-EndpointSnapshot.ps1 -OutputPath .\reports
+```
 
 ## Execution policy
 
@@ -57,18 +65,26 @@ Windows may contact a domain controller when it turns a domain SID into a name.
 - A stale profile is a prompt to ask the owner. Files in it may still matter.
 - Entra ID joined machines have extra administrators that appear as `S-1-12-1-...` SIDs. They are flagged until you list them in `-ExpectedAccount`.
 
-Reports contain account names, SIDs, profile paths and process names. Treat them as internal. `.gitignore` keeps them out of this repo.
+Reports contain the computer name, account names, SIDs, profile paths and process names. Treat them as internal. `.gitignore` keeps them out of this repo.
 
 ## Examples and tests
 
 [`examples/LAB-WS01_20260115-093000/`](examples/LAB-WS01_20260115-093000/summary.md) is a full snapshot made from invented data. `tests/New-ExampleOutput.ps1` regenerates it.
 
-The tests need Pester 5. Windows ships with Pester 3, so install the newer one first:
+The tests need Pester 5 or newer. Windows ships with 3.4.0, which can't run them. Install 6.3.0 once:
 
 ```powershell
-Install-Module Pester -MinimumVersion 5.0 -MaximumVersion 5.99 -Scope CurrentUser -SkipPublisherCheck
+Install-Module Pester -RequiredVersion 6.3.0 -Scope CurrentUser -SkipPublisherCheck
+```
+
+Then, from the repository root in a new Windows PowerShell 5.1 window:
+
+```powershell
+Import-Module Pester -RequiredVersion 6.3.0
 Invoke-Pester .\tests
 ```
+
+Naming the version stops PowerShell from picking up 3.4.0 by mistake.
 
 There are 52 tests. 46 use invented data and run on any OS. The other 6 read the machine they run on, change nothing, and are skipped outside Windows. To leave them out, add `-ExcludeTagFilter Live`.
 

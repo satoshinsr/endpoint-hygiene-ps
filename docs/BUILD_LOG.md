@@ -16,6 +16,7 @@
 | PowerShell 7.5.4 on Linux, Pester 5.7.1 | Full suite, invented data | 46 passed, 6 live tests skipped |
 | Windows PowerShell 5.1.26100 on Windows 11 Home, not elevated, Pester 5.7.1 | Full suite | 51 passed, 1 failed (explained below) |
 | Same Windows machine | The 6 live tests alone | 6 passed |
+| Windows PowerShell 5.1.26100 on Windows 11 Home, Pester 6.3.0 | Full suite, after that fix | 52 passed |
 | PSScriptAnalyzer 1.24.0 | `scripts/`, default rules plus 5.1 and 7.0 compatibility rules | No findings |
 
 ### Problems found by testing
